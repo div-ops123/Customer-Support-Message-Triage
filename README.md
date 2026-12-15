@@ -6,6 +6,11 @@ A small Python CLI application powered by an LLM API.
 
 Help a support operator understand, classify and prioritize incoming customer messages.
 
+## Run:
+```bash
+PYTHONPATH=src python -m support_triage.main
+```
+
 
 ## **Input**
 - One plain-text customer message.
