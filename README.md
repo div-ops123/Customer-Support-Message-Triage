@@ -65,13 +65,13 @@ But since this is a learning project, I'd start with these seven categories:
 
 - category: other means the message is understandable but doesn't fit the defined categories.
 - category: unclear means there isn't enough information to classify it.
-- priority: unknown means there isn't enough information to determine urgency.
+- priority: unclear means there isn't enough information to determine urgency.
 
 ### What priority levels should exist?
-Low, Medium, High, unknown
+Low, Medium, High, unclear
 
 ### What should happen when information is missing?
-can use cateogry: other, and priority: unknown when uncertain
+can use cateogry: other, and priority: unclear when uncertain
 
 ### output schema
 | Field | Purpose |
