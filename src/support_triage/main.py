@@ -1,24 +1,20 @@
 # CLI entry point
-from support_triage.validator import validate_input
-from support_triage.schemas import TriageOutput
+# Accept input and display results
+
+from support_triage.triage import triage_message
 
 
 def main():
-    user_msg = input("Enter customer message: ")
-
-    response = {
-            "category": "order_issue",
-            "priority": "high",
-            "summary": "Customer has not received their order.",
-        }
+    customer_message = input("Enter customer message: ")
 
     try:
-        message = validate_input(user_msg)
-        print(f"\nValid message received:\n{message}")
-    except (TypeError, ValueError) as exc:
-        print(f"Invalid input: {exc}")
+        result = triage_message(customer_message)
+        print("\nTriage Result:")
+        print(result.model_dump_json(indent=2))
 
-    result = TriageOutput.model_validate(response)
+    except (TypeError, ValueError) as exc:
+        print(f"\nUnable to process message: {exc}")
+
     print(result)
 
 if __name__ == "__main__":
